@@ -5,7 +5,8 @@ client = TestClient(app)
 
 def test_health():
     response = client.get("/health")
-    assert response.json() == {"status": "ok"}
+    assert response.json()["status"] == "ok"
+    assert response.json()["version"]
 
 def test_add_and_list_tasks():
     response = client.post("/tasks", json={"title": "learn CD"})
